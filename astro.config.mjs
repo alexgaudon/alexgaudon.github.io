@@ -14,5 +14,11 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      allowedHosts: [".dev.amgau.xyz", "gaudon.dev.misery.systems"],
+      host: true,
+      // fsevents misses file edits made by tooling on this machine, so poll.
+      watch: { usePolling: true, interval: 400 },
+    },
   },
 });
